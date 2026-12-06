@@ -4,7 +4,7 @@
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A855F7" stroke-opacity="0.08" stroke-width="1"/>
     </pattern>
     <radialGradient id="glow" cx="76%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#0A0907" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -20,23 +20,31 @@
 
   <!-- Title & Subtitle -->
   <text x="56" y="142" fill="#F8F6F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">MeshPulse</text>
-  <text x="56" y="182" fill="#A8A29E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20">Motor numérico en Rust para limpieza de NaN y cortes transversales</text>
+  <text x="56" y="182" fill="#A8A29E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20">Estudio 3D en Three.js + Rust/WASM para visualizar, limpiar y modelar mallas</text>
 
   <!-- Tech pills -->
-  <rect x="56" y="226" width="84" height="28" rx="6" fill="#150F1D" stroke="#272033"/>
-  <text x="98" y="245" text-anchor="middle" fill="#A855F7" font-family="ui-monospace, monospace" font-size="12">Rust</text>
-  <rect x="150" y="226" width="88" height="28" rx="6" fill="#150F1D" stroke="#272033"/>
-  <text x="194" y="245" text-anchor="middle" fill="#E7E5E4" font-family="ui-monospace, monospace" font-size="12">Nuxt 4</text>
-  <rect x="248" y="226" width="96" height="28" rx="6" fill="#150F1D" stroke="#272033"/>
-  <text x="296" y="245" text-anchor="middle" fill="#E7E5E4" font-family="ui-monospace, monospace" font-size="12">ECharts</text>
+  <rect x="56" y="226" width="96" height="28" rx="6" fill="#150F1D" stroke="#272033"/>
+  <text x="104" y="245" text-anchor="middle" fill="#A855F7" font-family="ui-monospace, monospace" font-size="12">Three.js</text>
+  <rect x="162" y="226" width="112" height="28" rx="6" fill="#150F1D" stroke="#272033"/>
+  <text x="218" y="245" text-anchor="middle" fill="#E7E5E4" font-family="ui-monospace, monospace" font-size="12">Rust + WASM</text>
+  <rect x="284" y="226" width="88" height="28" rx="6" fill="#150F1D" stroke="#272033"/>
+  <text x="328" y="245" text-anchor="middle" fill="#E7E5E4" font-family="ui-monospace, monospace" font-size="12">Nuxt 4</text>
 
-  <!-- Waveform / cross-section visual -->
-  <g transform="translate(820, 62)">
-    <rect x="0" y="0" width="320" height="196" rx="12" fill="#120C18" stroke="#A855F7" stroke-opacity="0.35"/>
-    <path d="M 24 128 Q 68 54, 112 108 T 200 84 T 296 112" fill="none" stroke="#A855F7" stroke-width="3"/>
-    <path d="M 24 148 Q 76 92, 132 134 T 224 108 T 296 138" fill="none" stroke="#C084FC" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <circle cx="112" cy="108" r="5" fill="#A855F7"/>
-    <circle cx="200" cy="84" r="5" fill="#A855F7"/>
-    <text x="24" y="34" fill="#D8B4FE" font-family="ui-monospace, monospace" font-size="11">SLICE_PROFILE · INTERPOLATED</text>
+  <!-- 3D wireframe polyhedron visual -->
+  <g transform="translate(830, 52)">
+    <rect x="0" y="0" width="310" height="216" rx="12" fill="#120C18" stroke="#A855F7" stroke-opacity="0.35"/>
+    <polygon points="155,44 236,92 208,166 102,166 74,92" fill="#A855F7" fill-opacity="0.08" stroke="#A855F7" stroke-width="2"/>
+    <line x1="155" y1="44" x2="155" y2="112" stroke="#C084FC" stroke-width="1.5"/>
+    <line x1="74" y1="92" x2="155" y2="112" stroke="#C084FC" stroke-width="1.5"/>
+    <line x1="236" y1="92" x2="155" y2="112" stroke="#C084FC" stroke-width="1.5"/>
+    <line x1="102" y1="166" x2="155" y2="112" stroke="#C084FC" stroke-width="1.5"/>
+    <line x1="208" y1="166" x2="155" y2="112" stroke="#C084FC" stroke-width="1.5"/>
+    <circle cx="155" cy="44" r="4" fill="#E9D5FF"/>
+    <circle cx="236" cy="92" r="4" fill="#E9D5FF"/>
+    <circle cx="208" cy="166" r="4" fill="#E9D5FF"/>
+    <circle cx="102" cy="166" r="4" fill="#E9D5FF"/>
+    <circle cx="74" cy="92" r="4" fill="#E9D5FF"/>
+    <circle cx="155" cy="112" r="5" fill="#A855F7"/>
+    <text x="20" y="28" fill="#D8B4FE" font-family="ui-monospace, monospace" font-size="11">3D MESH · WELD + SMOOTH + DECIMATE</text>
   </g>
 </svg>

@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Rust-Numeric_Engine-A855F7?style=flat-square&logo=rust&logoColor=0A0907" alt="Rust" />
+  <img src="https://img.shields.io/badge/Three.js-3D_Viewport-A855F7?style=flat-square&logo=threedotjs&logoColor=0A0907" alt="Three.js" />
+  <img src="https://img.shields.io/badge/Rust-WASM_Geometry-150F1D?style=flat-square&logo=rust&logoColor=A855F7" alt="Rust" />
   <img src="https://img.shields.io/badge/Nuxt-4_Vue_3-150F1D?style=flat-square&logo=nuxtdotjs&logoColor=A855F7" alt="Nuxt 4" />
-  <img src="https://img.shields.io/badge/ECharts-5_Heatmaps-150F1D?style=flat-square&logo=apacheecharts&logoColor=A855F7" alt="ECharts" />
 </p>
 
 ---
 
 ### El problema
-Archivos masivos de topografía, LiDAR, telemetría térmica o escaneo 3D suelen venir llenos de huecos (`NaN`) que bloquean hojas de cálculo o scripts lentos acoplados a interfaces de escritorio heredadas.
+Quienes trabajan con **impresión 3D, escaneo 3D o assets WebGL** reciben modelos `.stl`, `.obj` o `.glb` llenos de vértices duplicados, normales invertidas y exceso de polígonos, obligándolos a abrir suites pesadas de escritorio solo para limpiar, simplificar o inspeccionar un objeto.
 
 ### Qué resuelve MeshPulse
-**MeshPulse** separa el cálculo intensivo en un **motor puro en Rust** (compilable a servidor o **WebAssembly**) que limpia matrices, interpola huecos bajo un límite configurable (`max_gap`) y extrae cortes transversales instantáneos hacia **Nuxt 4 + ECharts**.
+**MeshPulse** es un **estudio 3D ligero en el navegador**: combina un visor interactivo en **Three.js (Nuxt 4)** con un **motor geométrico en Rust/WASM** que deduplica vértices (*weld*), repara normales, aplica suavizado Laplaciano, reduce polígonos y exporta la malla limpia.
 
 ---
 
@@ -22,16 +22,16 @@ Archivos masivos de topografía, LiDAR, telemetría térmica o escaneo 3D suelen
 
 ```mermaid
 flowchart LR
-  CSV[CSV / Parquet Masivo] --> ENG[Rust Engine]
-  ENG --> CLEAN[Limpieza e Interpolación de NaN]
-  CLEAN --> SLICE[Extractor de Cortes + Downsampling]
-  SLICE -->|JSON / WASM| UI[Nuxt 4 + ECharts HeatMap & Profile]
+  OBJ[Modelo .STL / .OBJ / .PLY / .GLB] --> ENG[Rust Geometry Engine - WASM]
+  ENG --> CLEAN[Weld Vértices + Normales + Suavizado + Decimación]
+  CLEAN -->|Typed Buffers| THREE[Three.js Viewport en Nuxt 4]
+  THREE -->|Modelado & Export| OUT[Malla 3D Optimizada]
 ```
 
 ### Capacidades clave
-- **Cero bloqueo de UI:** El procesamiento numérico corre en Rust nativo o WASM fuera del hilo principal de render.
-- **Interpolación controlada:** Repara huecos pequeños sin inventar datos sobre brechas grandes (`max_gap`).
-- **Cortes instantáneos:** Consulta perfiles horizontales y verticales sobre mapas de calor interactivos.
+- **Visor 3D en Three.js:** Modos sólido, *wireframe*, inspección de normales y medición de *bounding box*.
+- **Limpieza geométrica en Rust:** Deduplicación de vértices por tolerancia (`weld_vertices`) y eliminación de triángulos degenerados.
+- **Modelado y optimización:** Suavizado Laplaciano y reducción de polígonos lista para web o impresión 3D.
 
 ---
 
@@ -39,17 +39,17 @@ flowchart LR
 
 ```text
 meshpulse/
-├─ engine/               # Librería Rust: interpolación de NaN y extracción de cortes
-├─ web/                  # Mapas de calor y perfiles en Nuxt 4 + ECharts
+├─ engine/               # Motor geométrico en Rust (weld, smooth, decimate)
+├─ web/                  # Visor y herramientas 3D en Nuxt 4 + Three.js
 └─ assets/               # Identidad visual
 ```
 
 ## Inicio rápido
 
 ```bash
-# 1. Ejecutar tests unitarios del motor Rust
+# 1. Ejecutar tests geométricos en Rust
 cd engine && cargo test
 
-# 2. Iniciar Frontend Nuxt 4
+# 2. Iniciar estudio 3D en Nuxt 4
 cd web && pnpm install && pnpm dev
 ```

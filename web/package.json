@@ -9,9 +9,10 @@
   "dependencies": {
     "nuxt": "^4.0.0",
     "vue": "^3.5.0",
-    "echarts": "^5.6.0"
+    "three": "^0.172.0"
   },
   "devDependencies": {
+    "@types/three": "^0.172.0",
     "typescript": "^5.7.0"
   }
 }
