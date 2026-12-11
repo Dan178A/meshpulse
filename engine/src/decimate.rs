@@ -127,7 +127,9 @@ pub fn decimate_to_target(
         }
     }
 
-    best.unwrap_or_else(|| decimate_grid(positions, indices, 1))
+    // Si ninguna resolución alcanza el objetivo sin vaciar la malla, se
+    // conserva la geometría original en lugar de devolver un resultado vacío.
+    best.unwrap_or_else(|| (positions.to_vec(), indices.to_vec()))
 }
 
 #[cfg(test)]
@@ -184,6 +186,14 @@ mod tests {
         let triangles = out_indices.len() / 3;
         assert!(triangles > 0);
         assert!(triangles as u32 <= target);
+    }
+
+    #[test]
+    fn unreachable_target_preserves_original_geometry() {
+        let cube = crate::cube_triangle_soup();
+        let (out_positions, out_indices) = decimate_to_target(&cube.positions, &cube.indices, 6);
+        assert_eq!(out_positions, cube.positions);
+        assert_eq!(out_indices, cube.indices);
     }
 
     #[test]
