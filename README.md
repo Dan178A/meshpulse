@@ -148,7 +148,7 @@ pnpm build
 
 ## Pruebas
 
-- **Rust:** 33 pruebas entre unitarias e integración. Cubren weld de un cubo de 24 vértices a 8, puntos en fronteras de tolerancia, triángulos degenerados, normales unitarias y orientadas, importación de STL binario/ASCII, OBJ, PLY ASCII/binario y GLB, ida y vuelta de exportación/importación, suavizado que reduce energía sin mover la caja envolvente y decimación.
+- **Rust:** 34 pruebas entre unitarias e integración. Cubren weld de un cubo de 24 vértices a 8, puntos en fronteras de tolerancia, triángulos degenerados, normales unitarias y orientadas, importación de STL binario/ASCII, OBJ, PLY ASCII/binario y GLB, ida y vuelta de exportación/importación, suavizado que reduce energía sin mover la caja envolvente, decimación y conservación de la malla ante objetivos inalcanzables.
 - **Web:** 18 pruebas con Vitest. Cubren detección de formato, formato de estadísticas, nombres de descarga, conversión de buffers a geometría y el **puente WASM real bajo Node** (`initSync` con los bytes del `.wasm`): el cubo soldado en WASM también pasa de 24 a 8 vértices.
 
 ## Integración continua
