@@ -197,7 +197,7 @@ export function useMeshStudio() {
   function cleanup(tolerance = 0.0001): void {
     runOperation((current) => {
       const removed = current.clean(tolerance, 1e-12)
-      return `Limpieza aplicada: ${removed} vértices soldados y triángulos degenerados eliminados.`
+      return `Limpieza aplicada: ${removed} vértices eliminados (soldadura, degenerados y compactación).`
     })
   }
 
