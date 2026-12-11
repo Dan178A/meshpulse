@@ -1,63 +1,76 @@
-use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+//! MeshPulse Engine: limpieza, suavizado y decimación de mallas 3D.
+//!
+//! El motor trabaja con buffers planos de `f32` / `u32` para inyectarse
+//! directamente en `THREE.BufferGeometry`. La feature `wasm` activa el puente
+//! `wasm-bindgen`; sin ella el crate se usa como biblioteca nativa.
 
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-pub struct Vec3 {
-    pub x: f32,
-    pub y: f32,
-    pub z: f32,
-}
+pub mod decimate;
+pub mod io;
+pub mod math;
+pub mod mesh;
+pub mod normals;
+pub mod smooth;
+pub mod weld;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct MeshStats {
-    pub vertex_count: usize,
-    pub triangle_count: usize,
-    pub min_bounds: Vec3,
-    pub max_bounds: Vec3,
-}
+#[cfg(feature = "wasm")]
+mod wasm_api;
 
-/// Deduplica vértices idénticos dentro de una tolerancia espacial (weld) y remapea índices.
-pub fn weld_vertices(vertices: &[Vec3], indices: &[u32], tolerance: f32) -> (Vec<Vec3>, Vec<u32>) {
-    let inv_tol = if tolerance > 0.0 { 1.0 / tolerance } else { 1e6 };
-    let mut map: HashMap<(i64, i64, i64), u32> = HashMap::new();
-    let mut unique: Vec<Vec3> = Vec::new();
-    let mut remap: Vec<u32> = Vec::with_capacity(vertices.len());
+pub use io::{
+    export_obj, export_stl_ascii, export_stl_binary, import_glb, import_obj, import_ply,
+    import_stl, ImportError,
+};
+pub use math::{Bounds, Vec3};
+pub use mesh::{MeshBuffer, MeshError, MeshStats};
 
-    for v in vertices {
-        let key = (
-            (v.x * inv_tol).round() as i64,
-            (v.y * inv_tol).round() as i64,
-            (v.z * inv_tol).round() as i64,
-        );
-        if let Some(&idx) = map.get(&key) {
-            remap.push(idx);
-        } else {
-            let new_idx = unique.len() as u32;
-            unique.push(*v);
-            map.insert(key, new_idx);
-            remap.push(new_idx);
+#[cfg(feature = "wasm")]
+pub use wasm_api::WasmMesh;
+
+/// Genera un cubo unitario como triángulos independientes.
+///
+/// Se usa en pruebas y en verificaciones de humo del puente WASM; cada cara
+/// tiene sus propios vértices (24 vértices, 12 triángulos) para simular un STL
+/// típico antes de la deduplicación.
+pub fn cube_triangle_soup() -> MeshBuffer {
+    let corners = [
+        [-1.0f32, -1.0, -1.0],
+        [1.0, -1.0, -1.0],
+        [1.0, 1.0, -1.0],
+        [-1.0, 1.0, -1.0],
+        [-1.0, -1.0, 1.0],
+        [1.0, -1.0, 1.0],
+        [1.0, 1.0, 1.0],
+        [-1.0, 1.0, 1.0],
+    ];
+    let faces: [[usize; 4]; 6] = [
+        [0, 3, 2, 1], // -Z
+        [4, 5, 6, 7], // +Z
+        [0, 1, 5, 4], // -Y
+        [3, 7, 6, 2], // +Y
+        [0, 4, 7, 3], // -X
+        [1, 2, 6, 5], // +X
+    ];
+
+    let mut positions = Vec::with_capacity(24 * 3);
+    let mut indices = Vec::with_capacity(12 * 3);
+    for (face_index, face) in faces.iter().enumerate() {
+        let base = (face_index * 4) as u32;
+        for &corner in face {
+            positions.extend_from_slice(&corners[corner]);
         }
+        indices.extend_from_slice(&[base, base + 1, base + 2, base, base + 2, base + 3]);
     }
-
-    let new_indices: Vec<u32> = indices.iter().map(|&i| remap[i as usize]).collect();
-    (unique, new_indices)
+    MeshBuffer::from_parts(positions, indices).expect("el cubo de prueba es válido")
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{weld_vertices, Vec3};
+    use super::cube_triangle_soup;
 
     #[test]
-    fn welds_duplicate_vertices_and_remaps_indices() {
-        let verts = vec![
-            Vec3 { x: 0.0, y: 0.0, z: 0.0 },
-            Vec3 { x: 1.0, y: 0.0, z: 0.0 },
-            Vec3 { x: 0.0, y: 1.0, z: 0.0 },
-            Vec3 { x: 0.0001, y: 0.0, z: 0.0 }, // duplicado dentro de tolerancia
-        ];
-        let indices = vec![0, 1, 2, 3, 1, 2];
-        let (out_v, out_i) = weld_vertices(&verts, &indices, 0.001);
-        assert_eq!(out_v.len(), 3);
-        assert_eq!(out_i, vec![0, 1, 2, 0, 1, 2]);
+    fn cube_fixture_has_duplicated_vertices() {
+        let cube = cube_triangle_soup();
+        assert_eq!(cube.vertex_count(), 24);
+        assert_eq!(cube.triangle_count(), 12);
+        assert!(cube.is_valid());
     }
 }
