@@ -13,3 +13,6 @@ dist/
 *.exe
 *.log
 .DS_Store
+
+# Paquete WASM generado por wasm-pack
+web/public/wasm/
